@@ -1,0 +1,11 @@
+{
+  "name": "@nexus/types",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Project Owner",
+  "license": "SEE LICENSE IN LICENSE",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  }
+}
