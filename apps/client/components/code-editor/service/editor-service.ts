@@ -17,16 +17,21 @@ import { EDITOR_SETTINGS_KEY } from '@/lib/constants';
 import { storage } from '@/lib/services/storage';
 import { getSocket } from '@/lib/socket';
 import type { StatusBarCursorPosition } from '@/components/status-bar';
+import { initializeMonacoLanguages } from '@/lib/languages/monaco-languages';
 /**
  * Handle the Monaco editor before mounting.
  * @param monaco Monaco instance.
  */
 export const handleBeforeMount = (monaco: Monaco): void => {
+  // Register custom themes
   Object.entries(themeList).forEach(([key, value]) => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const themeData = require(`monaco-themes/themes/${value}.json`);
     monaco.editor.defineTheme(key, themeData);
   });
+
+  // Initialize universal language support (40+ languages)
+  initializeMonacoLanguages(monaco);
 };
 /**
  * Handle the Monaco editor after mounting.

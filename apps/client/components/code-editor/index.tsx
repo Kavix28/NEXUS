@@ -51,6 +51,7 @@ const CodeEditor = memo(function CodeEditor({
   const modelManagerRef =
     useRef<ReturnType<typeof getEditorModelManager> | null>(null);
   const skipUpdateRef = useRef(false);
+  const disposablesRef = useRef<monaco.IDisposable[]>([]);
 
   const [theme, setTheme] = useState('vs-dark');
   const [ready, setReady] = useState(false);
@@ -97,6 +98,14 @@ const CodeEditor = memo(function CodeEditor({
     };
   }, [ready, socket]);
 
+  useEffect(() => {
+    return () => {
+      // Cleanup all disposables on unmount
+      disposablesRef.current.forEach((disposable) => disposable.dispose());
+      disposablesRef.current = [];
+    };
+  }, []);
+
   const handleMount = (
     editor: monaco.editor.IStandaloneCodeEditor,
     monaco: Monaco,
@@ -110,6 +119,7 @@ const CodeEditor = memo(function CodeEditor({
     editorService.handleOnMount(
       editor,
       monaco,
+      disposablesRef,
       cursorPosition,
       defaultCode,
     );
